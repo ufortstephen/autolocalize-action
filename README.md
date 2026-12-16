@@ -6,7 +6,7 @@ for translation calls and adds the locale files. On every push, new copy gets th
 
 Works with React, Next.js, React Native, Vue, Nuxt, Svelte, Angular, Astro, Solid, Qwik, Lit,
 Ember, Flutter, Android, iOS, Rails, Django, Laravel and static HTML; each gets the i18n library
-its framework expects. Built from [`localize-dev`](https://www.npmjs.com/package/localize-dev) v0.33.2.
+its framework expects. Built from [`localize-dev`](https://www.npmjs.com/package/localize-dev) v0.37.0.
 Docs: [https://uselocalize.dev/docs](https://uselocalize.dev/docs).
 
 ## Setup
@@ -53,7 +53,7 @@ Docs: [https://uselocalize.dev/docs](https://uselocalize.dev/docs).
 
 | Input | Default | |
 | --- | --- | --- |
-| `github_token` | required | Token that pushes the branch and opens the PR (`contents` and `pull-requests: write`). |
+| `github_token` | required | Token that pushes the branch and opens the PR (`contents` and `pull-requests: write`). Not needed with `pull_request: false`. |
 | `api_key` | | localize.dev API key. Not needed for `mode: check` or `offline`. |
 | `mode` | `rewrite` | `rewrite`, `translate` or `check`. |
 | `target_locales` | localize.config.json, else `es,fr` | Comma-separated languages to translate into. |
@@ -67,8 +67,10 @@ Docs: [https://uselocalize.dev/docs](https://uselocalize.dev/docs).
 | `tms_token` | | The translation platform's API token. |
 | `api_url` | `https://uselocalize.dev` | API base URL, for staging deployments. |
 | `offline` | `false` | Generate keys without translating; no API key needed. Pair a `mode: check` job with `check_only: strings`. |
+| `pull_request` | `true` | `false`: write the changed files into the checkout instead of opening a pull request, for later steps to commit or upload. |
 
 ## Outputs
 
 - `pr_url`: the opened or updated pull request.
 - `strings_count`: how many strings were replaced.
+- `files`: with `pull_request: false`, the files written into the checkout, one per line.

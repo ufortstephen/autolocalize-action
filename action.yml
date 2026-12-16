@@ -6,8 +6,8 @@ branding:
   color: 'blue'
 inputs:
   github_token:
-    description: 'GitHub Token for creating PRs (needs contents: write, pull-requests: write)'
-    required: true
+    description: 'GitHub Token for creating PRs (needs contents: write, pull-requests: write); not needed with pull_request: false'
+    required: false
   api_key:
     description: 'localize.dev API key (store it as a secret). Create one at https://uselocalize.dev/dashboard/keys'
     required: false
@@ -64,11 +64,17 @@ inputs:
     description: 'Generate keys without translating (no API key needed); target locales are left untranslated'
     required: false
     default: 'false'
+  pull_request:
+    description: 'false: write the changed files into the checkout instead of opening a pull request, so later steps can commit, upload or deploy them (listed in the files output)'
+    required: false
+    default: 'true'
 outputs:
   pr_url:
     description: 'URL of the opened or updated pull request'
   strings_count:
     description: 'Number of strings replaced'
+  files:
+    description: 'With pull_request: false, the files written into the checkout, one path per line from the repository root'
 runs:
   using: 'node24'
   main: 'index.js'

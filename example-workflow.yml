@@ -42,3 +42,4 @@ jobs:
           # src_dir: 'src' # default: your framework's (src, app/views, resources/views, lib…)
           # locales_path: 'public/locales/{locale}/common.json' # default: your framework's
           # working_directory: 'apps/web' # monorepo: localize just this app
+          # pull_request: false # leave the files in the checkout for your own steps instead of opening a PR
